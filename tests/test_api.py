@@ -1,7 +1,10 @@
 """
 测试 API 配置和可用性
+
+运行方式: python -m pytest tests/test_api.py -v -s
+注意: 此测试需要配置有效的 API Key
 """
-import sys
+import pytest
 import logging
 from src.config import load_config, save_config, get_default_config
 from src.translator import translate_stream_with_fallback
@@ -202,4 +205,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    pytest.main([__file__, "-v"])

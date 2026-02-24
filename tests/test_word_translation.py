@@ -1,6 +1,10 @@
 """
 测试单词翻译功能
+
+运行方式: python -m pytest tests/test_word_translation.py -v -s
+注意: 此测试需要配置有效的 API Key
 """
+
 from src.config import load_config
 from src.translator import translate_stream_with_fallback, is_single_word
 
@@ -49,5 +53,5 @@ def test_sentence_translation():
 
 
 if __name__ == "__main__":
-    test_word_translation()
-    test_sentence_translation()
+    import pytest
+    pytest.main([__file__, "-v", "-s"])

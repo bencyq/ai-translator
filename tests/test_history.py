@@ -1,13 +1,19 @@
 """
-历史记录模块单元测试
+历史记录模块单元测试 - 阶段3
+
+测试内容:
+- 阶段3.1: HistoryManager 类基础结构
+
+运行方式: pytest tests/test_history.py -v
 """
+
 import pytest
 from datetime import datetime
 from src.history import HistoryManager
 
 
 def test_history_manager_initialization():
-    """测试历史记录管理器初始化"""
+    """阶段3.1: 测试历史记录管理器初始化"""
     manager = HistoryManager(max_size=5)
     assert manager.size() == 0
     assert manager.max_size == 5

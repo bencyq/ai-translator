@@ -55,12 +55,13 @@
   - [附录：完整依赖清单](#附录完整依赖清单)
     - [requirements.txt](#requirementstxt)
     - [requirements-dev.txt](#requirements-devtxt)
+- [可能的更新计划](#可能的更新计划)
 
 ---
 
 ## 项目概述
 
-开发一款 macOS 菜单栏应用，支持通过 `Ctrl+C+C` 快捷键对选中文本进行 AI 翻译。
+开发一款 macOS 菜单栏应用，支持通过 `Cmd+C+C` 快捷键对选中文本进行 AI 翻译。
 
 ---
 
@@ -445,19 +446,24 @@
 
 ---
 
-## 阶段 9: 获取选中文本
+## 阶段 9: 获取剪贴板文本
 
-### 任务 9.1: 实现 AppleScript 获取选中文本
-**目标**: 使用 AppleScript 获取当前选中的文本
+### 任务 9.1: 实现从剪贴板获取文本
+**目标**: 从剪贴板读取文本内容
 
-**文件**: `ai-translator/src/app.py` (追加)
+**设计说明**:
+由于快捷键是 Cmd+C+C，第一次 Cmd+C 已经将选中文本复制到剪贴板，
+因此不需要再次执行复制操作，直接从剪贴板读取即可。
+
+**文件**:
+- `ai-translator/src/app.py` (追加 `get_selected_text()` 函数)
+- `ai-translator/tests/test_clipboard.py` (测试脚本)
 
 **需要实现的函数**:
-- `get_selected_text()`: 获取当前选中的文本（macOS）
-- `test_get_selected_text()`: 测试函数
+- `get_selected_text()`: 从剪贴板获取文本（使用 AppleScript）
 
 **验收标准**:
-- [ ] 在 macOS 上可以获取选中文本（需手动测试）
+- [ ] 在 macOS 上可以从剪贴板获取文本（运行 `python tests/test_clipboard.py` 测试）
 
 ---
 
@@ -470,11 +476,11 @@
 
 **需要实现的类**:
 - `HotkeyListener`: 快捷键监听器类
-  - 检测 Ctrl+C+C 组合键
+  - 检测 Cmd+C+C 组合键
   - 支持配置时间间隔
 
 **验收标准**:
-- [ ] 可以检测到 Ctrl+C+C（需手动测试）
+- [ ] 可以检测到 Cmd+C+C（需手动测试）
 
 ---
 
@@ -511,7 +517,7 @@
 
 **验收标准**:
 - [ ] 可以启动完整应用
-- [ ] 选中文本后按 Ctrl+C+C 弹出翻译窗口
+- [ ] 选中文本后按 Cmd+C+C 弹出翻译窗口
 - [ ] 翻译结果流式显示
 
 ---
@@ -619,3 +625,5 @@ pytest==7.4.4
 pytest-mock==3.12.0
 pytest-cov==4.1.0
 ```
+# 可能的更新计划
+对不同版本的MacOS做适配
